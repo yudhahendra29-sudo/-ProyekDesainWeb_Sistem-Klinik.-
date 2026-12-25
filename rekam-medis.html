@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - SIM Klinik</title>
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <script src="bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+
+  <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-halodoc" href="index.html">SIM Klinik</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+        <ul class="navbar-nav align-items-md-center gap-md-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="pasien.html">Data Master</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold text-halodoc" href="rekam-medis.html">Transaksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="laporan.html">Laporan</a></li>
+          <li class="nav-item"><a class="btn btn-halodoc btn-sm px-3 ms-md-2" href="pendaftaran.html">Daftar Pasien</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-4">
+    <div class="hero-halodoc p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="badge bg-halodoc rounded-pill mb-2">Panel Admin</span>
+        <h2 class="fw-bold mb-1">Data Transaksi</h2>
+        <p class="text-muted mb-0">Pantau riwayat rekam medis, rincian resep obat, dan transaksi pembayaran pasien.</p>
+      </div>
+    </div>
+    <div class="card card-layanan shadow-sm p-4 mb-4">
+      <h5 class="fw-bold text-halodoc mb-3">Rekam Medis</h5>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID RM</th>
+              <th>Pasien</th>
+              <th>Dokter</th>
+              <th>Tanggal</th>
+              <th>Diagnosa</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RM001</td><td>Budi Santoso</td><td>dr. Ahmad</td><td>2026-10-01</td><td>ISPA</td>
+              <td><button class="btn btn-halodoc btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalRM1">Detail Resep</button></td>
+            </tr>
+            <tr>
+              <td>RM002</td><td>Siti Aminah</td><td>dr. Tirta</td><td>2026-10-02</td><td>TIPES</td>
+              <td><button class="btn btn-halodoc btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalRM2">Detail Resep</button></td>
+            </tr>
+            <tr>
+              <td>RM003</td><td>Rudi Hartono</td><td>dr. Violet</td><td>2026-10-03</td><td>HIPERTENSI</td>
+              <td><button class="btn btn-halodoc btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalRM3">Detail Resep</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-layanan shadow-sm p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-halodoc mb-0">Data Pembayaran</h5>
+        <select id="pilihMetode" class="form-select w-auto rounded-pill" onchange="filterBayar()">
+          <option value="Semua">Semua Metode</option>
+          <option value="Tunai">Tunai</option>
+          <option value="QRIS">QRIS</option>
+          <option value="Transfer">Transfer</option>
+        </select>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="tabelBayar">
+          <thead class="table-light">
+            <tr>
+              <th>ID Bayar</th>
+              <th>ID RM</th>
+              <th>Tanggal</th>
+              <th>Total</th>
+              <th>Metode</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>B001</td><td>RM001</td><td>2026-10-01</td><td>Rp 70.000</td><td>Tunai</td><td><span class="badge bg-success rounded-pill">Lunas</span></td></tr>
+            <tr><td>B002</td><td>RM002</td><td>2026-10-02</td><td>Rp 66.000</td><td>QRIS</td><td><span class="badge bg-success rounded-pill">Lunas</span></td></tr>
+            <tr><td>B003</td><td>RM003</td><td>2026-10-02</td><td>Rp 112.000</td><td>Transfer</td><td><span class="badge bg-success rounded-pill">Lunas</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalRM1" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-bold text-halodoc">Detail Resep RM001</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p><b>Pasien:</b> Budi Santoso | <b>Keluhan:</b> Demam, Batuk | <b>Tindakan:</b> Istirahat dan Resep Obat</p>
+        <table class="table table-sm table-bordered">
+          <thead class="table-light"><tr><th>ID Detail</th><th>Obat</th><th>Jumlah</th><th>Harga</th><th>Subtotal</th></tr></thead>
+          <tbody><tr><td>DR001</td><td>Paracetamol</td><td>2</td><td>Rp 5.000</td><td>Rp 10.000</td></tr></tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modalRM2" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-bold text-halodoc">Detail Resep RM002</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p><b>Pasien:</b> Siti Aminah | <b>Keluhan:</b> Demam | <b>Tindakan:</b> Resep Obat</p>
+        <table class="table table-sm table-bordered">
+          <thead class="table-light"><tr><th>ID Detail</th><th>Obat</th><th>Jumlah</th><th>Harga</th><th>Subtotal</th></tr></thead>
+          <tbody>
+            <tr><td>DR002</td><td>Amoxicillin</td><td>1</td><td>Rp 10.000</td><td>Rp 10.000</td></tr>
+            <tr><td>DR003</td><td>Antasida</td><td>2</td><td>Rp 8.000</td><td>Rp 16.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modalRM3" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-bold text-halodoc">Detail Resep RM003</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p><b>Pasien:</b> Rudi Hartono | <b>Keluhan:</b> Sakit Perut | <b>Tindakan:</b> Resep Obat</p>
+        <p class="text-muted mb-0">Belum ada rincian obat tercatat.</p>
+      </div>
+    </div></div>
+  </div>
+
+  <footer class="bg-white border-top pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-md-5">
+          <h5 class="fw-bold text-halodoc mb-2">SIM Klinik</h5>
+          <p class="small text-muted mb-0">Sistem informasi manajemen klinik untuk pengelolaan data pasien, dokter, obat, rekam medis, hingga laporan secara cepat dan rapi.</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="fw-bold mb-2">Menu Cepat</h6>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-1">
+            <li><a href="index.html" class="text-decoration-none text-muted">Beranda</a></li>
+            <li><a href="pasien.html" class="text-decoration-none text-muted">Data Master</a></li>
+            <li><a href="rekam-medis.html" class="text-decoration-none text-muted">Transaksi</a></li>
+            <li><a href="laporan.html" class="text-decoration-none text-muted">Laporan</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-bold mb-2">Layanan Pasien</h6>
+          <p class="small text-muted mb-2">Siap melakukan pendaftaran pasien baru?</p>
+          <a href="pendaftaran.html" class="btn btn-halodoc btn-sm rounded-pill px-4">Daftar Sekarang</a>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <small class="text-muted">SIM Klinik - Yudha Hendra Pratama (25670013) & Faris Zaqi Fadilah (25670026) | UPGRIS 2026</small>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

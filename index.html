@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - SIM Klinik</title>
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <script src="bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+
+  <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-halodoc" href="index.html">SIM Klinik</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+        <ul class="navbar-nav align-items-md-center gap-md-2">
+          <li class="nav-item"><a class="nav-link active fw-semibold text-halodoc" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="pasien.html">Data Master</a></li>
+          <li class="nav-item"><a class="nav-link" href="rekam-medis.html">Transaksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="laporan.html">Laporan</a></li>
+          <li class="nav-item"><a class="btn btn-halodoc btn-sm px-3 ms-md-2" href="pendaftaran.html">Daftar Pasien</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="mt-5">
+      <div class="rounded-4 overflow-hidden shadow-sm">
+        <img src="image/Cahya3.jpeg" alt="Tim Dokter SIM Klinik" class="w-100" style="object-fit: cover;">
+      </div>
+    </section>
+
+  <div class="container my-4">
+    
+    <!--Banner-->
+    <header class="hero-halodoc p-5 mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-md-7">
+          <span class="badge bg-halodoc rounded-pill mb-2">Solusi Kesehatan Digital</span>
+          <h1 class="fw-bold mb-3">Sistem Informasi Manajemen Klinik</h1>
+          <p class="text-muted mb-4">Kelola data pasien, jadwal dokter, stok obat, rekam medis, hingga transaksi pembayaran dalam satu platform yang cepat dan rapi.</p>
+          <a href="pendaftaran.html" class="btn btn-halodoc px-4 me-2">Daftar Pasien Baru</a>
+          <a href="pasien.html" class="btn btn-outline-halodoc px-4">Lihat Data Master</a>
+        </div>
+      </div>
+    </header>
+
+       <!-- Carousel Banner  -->
+    <div id="bannerKlinik" class="carousel slide mb-5" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="rounded-4 overflow-hidden shadow-sm" style="height: 300px;">
+            <img src="image/Cahya1.jpeg" alt="Promo Klinik 1" class="w-100 h-100" style="object-fit: cover; object-position: center;">
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="rounded-4 overflow-hidden shadow-sm" style="height: 300px;">
+            <img src="image/Cahya2.jpeg" alt="Promo Klinik 2" class="w-100 h-100" style="object-fit: cover; object-position: center;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Titik Indikator Slider -->
+      <div class="carousel-indicators position-static mt-3 mb-0">
+        <button type="button" data-bs-target="#bannerKlinik" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#bannerKlinik" data-bs-slide-to="1"></button>
+      </div>
+    </div>
+
+    <!--Layanan Utama-->
+    <h4 class="fw-bold mb-3">Layanan Utama</h4>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card card-layanan shadow-sm p-4 h-100 text-center">
+          <h6 class="fw-bold text-halodoc">Data Pasien</h6>
+          <p class="text-muted small mb-3">Lihat, cari, dan kelola data pasien, dokter, serta obat.</p>
+          <a href="pasien.html" class="btn btn-outline-halodoc btn-sm mt-auto">Buka</a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-layanan shadow-sm p-4 h-100 text-center">
+          <h6 class="fw-bold text-halodoc">Rekam Medis</h6>
+          <p class="text-muted small mb-3">Riwayat pemeriksaan, resep obat, dan pembayaran.</p>
+          <a href="rekam-medis.html" class="btn btn-outline-halodoc btn-sm mt-auto">Buka</a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-layanan shadow-sm p-4 h-100 text-center">
+          <h6 class="fw-bold text-halodoc">Laporan Klinik</h6>
+          <p class="text-muted small mb-3">Ringkasan total pasien, pendapatan, dan stok obat.</p>
+          <a href="laporan.html" class="btn btn-outline-halodoc btn-sm mt-auto">Buka</a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-layanan shadow-sm p-4 h-100 text-center">
+          <h6 class="fw-bold text-halodoc">Pendaftaran</h6>
+          <p class="text-muted small mb-3">Formulir tambah pasien baru dengan validasi.</p>
+          <a href="pendaftaran.html" class="btn btn-halodoc btn-sm mt-auto">Daftar</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Klinik: Jam Operasional, Lokasi & Kontak -->
+    <section class="mt-5 mb-5">
+      <h4 class="fw-bold mb-3">Informasi Klinik</h4>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card card-layanan shadow-sm p-4 h-100 border-start border-4 border-primary">
+            <h6 class="fw-bold text-halodoc mb-2">Jam Operasional</h6>
+            <p class="small text-muted mb-1">Senin - Jumat: 08.00 - 20.00 WIB</p>
+            <p class="small text-muted mb-1">Sabtu: 08.00 - 15.00 WIB</p>
+            <p class="small text-muted mb-0">Minggu & Libur: Tutup</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-layanan shadow-sm p-4 h-100 border-start border-4 border-success">
+            <h6 class="fw-bold text-success mb-2">Lokasi Klinik</h6>
+            <p class="small text-muted mb-0">Jl. Sidodadi Timur No. 24, Semarang Timur, Kota Semarang, Jawa Tengah.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-layanan shadow-sm p-4 h-100 border-start border-4 border-info">
+            <h6 class="fw-bold text-info mb-2">Kontak & Bantuan</h6>
+            <p class="small text-muted mb-1">Telepon: (024) 8316377</p>
+            <p class="small text-muted mb-0">Email: info@simklinik.id</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-top pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-md-5">
+          <h5 class="fw-bold text-halodoc mb-2">SIM Klinik</h5>
+          <p class="small text-muted mb-0">Sistem informasi manajemen klinik untuk pengelolaan data pasien, dokter, obat, rekam medis, hingga laporan secara cepat dan rapi.</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="fw-bold mb-2">Menu Cepat</h6>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-1">
+            <li><a href="index.html" class="text-decoration-none text-muted">Beranda</a></li>
+            <li><a href="pasien.html" class="text-decoration-none text-muted">Data Master</a></li>
+            <li><a href="rekam-medis.html" class="text-decoration-none text-muted">Transaksi</a></li>
+            <li><a href="laporan.html" class="text-decoration-none text-muted">Laporan</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-bold mb-2">Layanan Pasien</h6>
+          <p class="small text-muted mb-2">Siap melakukan pendaftaran pasien baru?</p>
+          <a href="pendaftaran.html" class="btn btn-halodoc btn-sm rounded-pill px-4">Daftar Sekarang</a>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <small class="text-muted">SIM Klinik - Yudha Hendra Pratama (25670013) & Faris Zaqi Fadilah (25670026) | UPGRIS 2026</small>
+      </div>
+    </div>
+  </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+body {
+  background-color: #f4f7fb;
+}
+
+.text-halodoc {
+  color: #0d6efd;
+}
+
+.bg-halodoc {
+  background-color: #0d6efd;
+}
+
+.btn-halodoc {
+  background-color: #0d6efd;
+  color: white;
+  border-radius: 50px;
+}
+
+.btn-halodoc:hover {
+  background-color: #0b5ed7;
+  color: white;
+}
+
+.btn-outline-halodoc {
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+  border-radius: 50px;
+}
+
+.btn-outline-halodoc:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.hero-halodoc {
+  background: linear-gradient(135deg, #eef4ff 0%, #dceaff 100%);
+  border-radius: 16px;
+}
+
+.card-layanan {
+  border: none;
+  border-radius: 16px;
+  transition: transform 0.2s;
+}
+
+.card-layanan:hover {
+  transform: translateY(-4px);
+}
+.banner-kiri {
+  background: linear-gradient(135deg, #e7f1ff 0%, #cfe2ff 100%);
+  border-radius: 16px;
+  min-height: 220px;
+}
+
+.banner-kanan {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  border-radius: 16px;
+  min-height: 220px;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+}
